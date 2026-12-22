@@ -1,6 +1,6 @@
 .formcardbottom form {
     width: 600px;
-    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    /* box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; */
     padding: 30px;
     border-radius: 20px;
     background-color: #ffff;
@@ -23,7 +23,7 @@
 
 }
 
-.inputgrp input {
+.inputgrp input:not([type="radio"]) {
     border: 2px solid #b20a0a;
     margin: 8px 0;
     padding: 12px;
@@ -133,7 +133,7 @@
 
 @media (width < 768px) {
 
-    .inputgrp input {
+    .inputgrp input:not([type="radio"]) {
         font-size: 16px;
         padding: 10px;
     }
@@ -169,4 +169,76 @@
     }
 
 
+}
+.choiceGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.choiceCard,
+.timeChoice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    border: 2px solid #b20a0a;
+    border-radius: 6px;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #222;
+}
+
+.choiceCard input[type="radio"],
+.timeChoice input[type="radio"] {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    margin: 0;
+    accent-color: #b20a0a;
+    padding: 0;
+    border: 1px solid #b20a0a;
+    box-shadow: none;
+}
+
+.choiceSelected {
+    border-color: #b20a0a;
+    background: #fffafa;
+}
+
+.timeChoices {
+    display: grid;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.timeChoice {
+    min-height: 56px;
+}
+
+@media (max-width: 480px) {
+    .choiceGrid {
+        grid-template-columns: 1fr;
+    }
+}
+.inputgrp select {
+    width: 100%;
+    min-height: 50px;
+    border: 2px solid #b20a0a !important;
+    border-radius: 6px !important;
+    margin: 8px 0;
+    padding: 12px;
+    font-size: 15px;
+    color: #212529;
+    box-shadow: none !important;
+}
+
+.choiceCard input[type="radio"],
+.timeChoice input[type="radio"] {
+    appearance: auto;
+    padding: 0;
+    border: 1px solid #b20a0a;
+    box-shadow: none;
 }

@@ -1,5 +1,50 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import styles from "./styles.module.css";
 import CountUp from "react-countup";
+
+// Mounts CountUp only once scrolled into view. Avoids react-countup's
+// enableScrollSpy, which creates the instance during render before its
+// ref is attached ("target is null or undefined").
+const StatNumber = ({ value, suffix, delay }) => {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        io.disconnect();
+      }
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <span ref={ref}>
+      {visible ? (
+        <CountUp
+          start={0}
+          end={value}
+          duration={2}
+          delay={delay}
+          separator={value >= 1000 ? "," : ""}
+          suffix={suffix}
+        />
+      ) : (
+        `0${suffix}`
+      )}
+    </span>
+  );
+};
 
 const SocialProof = ({ stats }) => {
   const items =
@@ -39,16 +84,7 @@ const SocialProof = ({ stats }) => {
             return (
               <div key={item.id} className={styles.statItem}>
                 <div className={styles.statNumber}>
-                  <CountUp
-                    start={0}
-                    end={value}
-                    duration={2}
-                    delay={index * 0.2}
-                    separator={value >= 1000 ? "," : ""}
-                    suffix={suffix}
-                    enableScrollSpy
-                    scrollSpyOnce
-                  />
+                  <StatNumber value={value} suffix={suffix} delay={index * 0.2} />
                 </div>
                 <div className={styles.statLabel}>{item.label ?? item.number}</div>
               </div>

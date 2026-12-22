@@ -60,7 +60,6 @@ export default function Document() {
         <NextScript />
         {/* JS scripts */}
 
-        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
       </body>
     </Html>
   );

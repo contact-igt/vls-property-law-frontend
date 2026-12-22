@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { DynamicIcon } from "lucide-react/dynamic";
-import Button from "@/common/Button";
 import ContactForm from "@/component/contactform";
 import styles from "./styles.module.css";
 import { programConfig } from "@/constants/Home";
@@ -10,14 +9,6 @@ const FinalCta = ({ ipAddress, config = programConfig }) => {
   const formWrapRef = useRef(null);
   const activeConfig = config || programConfig;
   const isRegOpen = isRegistrationOpen(activeConfig);
-
-  const scrollToFinalForm = () => {
-    formWrapRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "center",
-    });
-  };
-
   return (
     <section className={styles.finalCtaSec}>
       <div className="container">
@@ -25,7 +16,7 @@ const FinalCta = ({ ipAddress, config = programConfig }) => {
           <div className={styles.leftContent}>
             <div className={styles.eyebrow}>
               <DynamicIcon name="scale" size={20} />
-              <span>{isRegOpen ? "Final Enrollment Call" : "Join the Waitlist"}</span>
+              <span>{isRegOpen ? "Course Registration" : "Join the Waitlist"}</span>
             </div>
 
             <h2>
@@ -35,19 +26,12 @@ const FinalCta = ({ ipAddress, config = programConfig }) => {
 
             <p>Start by understanding how the field actually works.</p>
 
-            {/* <div className={styles.ctaAction}>
-              <Button
-                name="Reserve Your Seat for ₹499 →"
-                scrollToContactForm={scrollToFinalForm}
-              />
-            </div> */}
-
             <div className={styles.trustBadges}>
               <div className={styles.badge}>
                 <DynamicIcon name="video" size={20} />
                 <div>
-                  <strong>Live Masterclass</strong>
-                  <span>Interactive session</span>
+                  <strong>Live course</strong>
+                  <span>Interactive learning</span>
                 </div>
               </div>
               {isRegOpen && (
@@ -55,15 +39,8 @@ const FinalCta = ({ ipAddress, config = programConfig }) => {
                   <div className={styles.badge}>
                     <DynamicIcon name="calendar" size={20} />
                     <div>
-                      <strong>{activeConfig?.date || "June 6, 2026"}</strong>
+                      <strong>{activeConfig?.date || "Saturday, 2 January 2027"}</strong>
                       <span>Save the date</span>
-                    </div>
-                  </div>
-                  <div className={styles.badge}>
-                    <DynamicIcon name="indian-rupee" size={20} />
-                    <div>
-                      <strong>₹{activeConfig?.fee ?? 499} Only</strong>
-                      <span>Limited seats</span>
                     </div>
                   </div>
                 </>

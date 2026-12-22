@@ -2,7 +2,7 @@ import Title from "@/common/Title";
 import styles from "./styles.module.css";
 import { DynamicIcon } from "lucide-react/dynamic";
 import { programConfig } from "@/constants/Home";
-import { isRegistrationOpen, PRICE_ANNOUNCEMENT_TEXT, DATE_TIME_ANNOUNCEMENT_TEXT } from "@/utils/programStatus";
+import { isRegistrationOpen, DATE_TIME_ANNOUNCEMENT_TEXT } from "@/utils/programStatus";
 
 const FastFact = ({ factdata, config = programConfig }) => {
   const activeConfig = config || programConfig;
@@ -20,10 +20,10 @@ const FastFact = ({ factdata, config = programConfig }) => {
             <Title
                 title2={"never enter property law"}
                 spantitle={"Why most advocates"}
-                subtitle={"This session is designed to simplify the roadmap — so advocates can finally understand the field, opportunities, and practical side of property law practice."}
+                subtitle={"This course is designed to simplify the roadmap — so advocates can understand the field, opportunities, and practical side of property law practice."}
               />
             {/* <p className={styles.mainSubtitle}>
-              {section.subheading || "This session is designed to simplify the roadmap — so advocates can finally understand the field, opportunities, and practical side of property law practice."}
+              {section.subheading || "This course is designed to simplify the roadmap — so advocates can understand the field, opportunities, and practical side of property law practice."}
             </p> */}
           </div>
 
@@ -67,10 +67,6 @@ const FastFact = ({ factdata, config = programConfig }) => {
                   displayValue = isRegOpen
                     ? (activeConfig?.date ? `${activeConfig.date} • ${activeConfig.time}` : data?.value)
                     : DATE_TIME_ANNOUNCEMENT_TEXT;
-                } else if (data?.icon === "hand-coins" || data?.icon === "banknote" || data?.icon === "indian-rupee") {
-                  displayValue = isRegOpen
-                    ? `₹${activeConfig?.fee || 499} (Early access)`
-                    : PRICE_ANNOUNCEMENT_TEXT;
                 }
 
                 return (

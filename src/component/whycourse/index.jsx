@@ -12,7 +12,7 @@ const WhyCourse = ({ scrollToContactForm, config = programConfig }) => {
         <div className="row ">
           <div className="col-lg-6">
             <div className={styles.course}>
-              <Title title1={"Why This"} spantitle={"MasterClass ?"} />
+              <Title title1={"Why This"} spantitle={"Course?"} />
 
               <p className="my-5">
                 {" "}
