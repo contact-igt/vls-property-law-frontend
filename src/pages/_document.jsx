@@ -48,6 +48,15 @@ export default function Document() {
         {/* End Google Tag Manager */}
       </Head>
       <body>
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            src="https://www.facebook.com/tr?id=1320569916265124&ev=PageView&noscript=1"
+            alt=""
+          />
+        </noscript>
         {/* <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-K4PLSSB2"
