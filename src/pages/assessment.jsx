@@ -7,6 +7,7 @@ import {
   selectPropertyLawAssessmentQuestions,
 } from "@/constants/Home/assessment";
 import styles from "@/styles/Assessment.module.css";
+import { trackEvent } from "@/utils/tracking";
 
 const QUESTION_IDS_KEY = "PropertyLawAssessmentQuestionIds";
 const ANSWERS_KEY = "PropertyLawAssessmentAnswers";
@@ -115,6 +116,11 @@ export default function AssessmentPage() {
         body: JSON.stringify(payload),
       });
       if (!response.ok) throw new Error("We couldn't submit your assessment. Please try again.");
+      // Record the conversion only after the registration endpoint confirms success.
+      trackEvent("assessment_registration_success", {
+        content_name: "Property Law Course Registration",
+        registration_mode: isWaitlist ? "waitlist" : "course",
+      }, "Lead");
       localStorage.setItem("AssessmentDetails", JSON.stringify({
         name: registration.name,
         email: registration.email,

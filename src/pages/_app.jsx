@@ -11,6 +11,7 @@ import Script from "next/script";
 import { useEffect } from "react";
 import Preloader from "@/common/Preloader";
 import { useRouter } from "next/router";
+import { initializeTracking, trackEvent } from "@/utils/tracking";
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
@@ -19,27 +20,42 @@ export default function App({ Component, pageProps }) {
   useUTMSource();
 
   useEffect(() => {
+    initializeTracking();
+  }, []);
+
+  useEffect(() => {
     const trackPageView = () => {
-      if (window.fbq) window.fbq("track", "PageView");
+      trackEvent("page_view", { page_path: window.location.pathname }, "PageView");
     };
 
     router.events.on("routeChangeComplete", trackPageView);
     return () => router.events.off("routeChangeComplete", trackPageView);
   }, [router.events]);
 
+  useEffect(() => {
+    if (!router.isReady || router.pathname !== "/assessment") return;
+    trackEvent("assessment_started", { content_name: "Property Law Assessment" }, "AssessmentStarted");
+  }, [router.isReady, router.pathname]);
+
+  useEffect(() => {
+    if (!router.isReady || router.pathname !== "/assessment-thank-you") return;
+    const storageKey = "PropertyLawAssessmentThankYouTracked";
+    try {
+      if (sessionStorage.getItem(storageKey) === "true") return;
+      trackEvent("registration_thank_you_view", {
+        content_name: "Property Law Registration Thank You",
+      }, "RegistrationThankYouViewed");
+      sessionStorage.setItem(storageKey, "true");
+    } catch {
+      // Tracking must not interfere with the confirmation page.
+    }
+  }, [router.isReady, router.pathname]);
+
   return (
     <>
       <Script
         src="https://code.jquery.com/jquery-3.6.0.min.js"
         strategy="beforeInteractive"
-      />
-
-      <Script
-        id="meta-pixel"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1320569916265124');fbq('track','PageView');`,
-        }}
       />
 
       {/* Load Slick AFTER jQuery */}
