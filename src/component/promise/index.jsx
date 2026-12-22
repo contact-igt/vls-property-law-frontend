@@ -34,7 +34,7 @@ const Promise = ({ promisedata  , scrollToContactForm}) => {
           </div>
           <div className="col-lg-6 mt-5 mt-lg-0">
             <div className={styles.promisecard}>
-              <h4>The Fix in (3 Hours)</h4>
+              <h4>The Fix in (20 Hours)</h4>
               {(() => {
                 const fallback = [
                   "How property law practice actually works",

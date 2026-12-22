@@ -4,9 +4,8 @@ export const programConfig = {
   category: "Property Law Course",
   sessionStatus: "announced",
   date: "Saturday, 2 January 2027",
-  time: "10:00 AM – 1:00 PM IST",
   courseStartAt: "2027-01-02T10:00:00+05:30",
-  duration: "3 Hours",
+  duration: "20 Hours",
   mode: "Live Course",
   language: "Tamil / English",
   pageName: "property-law",
@@ -21,20 +20,20 @@ export const HomePage = {
       titlebold: "How Property Lawyers",
       title: "Actually Build Their Practice in Tamil Nadu",
       desc: "A practical property law course for advocates who want to understand how property law practice works — from documents and disputes to clients, career opportunities, and specialization pathways.",
-      time: "Saturday, January 2, 2027 • 10:00 AM – 1:00 PM IST",
+      time: "Saturday, January 2, 2027",
     },
 
     points: [
-      { id: 1, desc: "Saturday, January 2, 2027 • 10:00 AM – 1:00 PM IST" },
+      { id: 1, desc: "Saturday, January 2, 2027" },
       { id: 2, desc: "Live Course" },
-      { id: 3, desc: "3-Hour Intensive Course" },
+      { id: 3, desc: "20-Hour Program" },
       { id: 4, desc: "Tamil Nadu Practice Focused" },
     ],
   },
   fast_fact: [
     {
       id: 1,
-      value: "Saturday, January 2, 2027 • 10:00 AM – 1:00 PM IST",
+      value: "Saturday, January 2, 2027",
       icon: "calendar-clock",
     },
     {

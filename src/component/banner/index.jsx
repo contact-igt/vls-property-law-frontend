@@ -12,7 +12,7 @@ const Banner = ({ bannerdata = {}, contactFormRef, ipName, config = programConfi
   const points = bannerdata?.points ?? [];
 
   const timeDisplay = isRegOpen
-    ? (activeConfig?.date ? `${activeConfig.date} • ${activeConfig.time}` : bannerdata?.heading?.time)
+    ? (activeConfig?.date ? [activeConfig.date, activeConfig.time].filter(Boolean).join(" • ") : bannerdata?.heading?.time)
     : DATE_TIME_ANNOUNCEMENT_TEXT;
 
   return (
