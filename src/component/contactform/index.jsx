@@ -8,6 +8,7 @@ import Title from "@/common/Title";
 import { programConfig } from "@/constants/Home";
 import { isRegistrationOpen } from "@/utils/programStatus";
 import { useRouter } from "next/router";
+import { trackEvent } from "@/utils/tracking";
 
 const ContactForm = ({
   ipAddress,
@@ -68,6 +69,7 @@ const ContactForm = ({
 
     onSubmit: (values) => {
       try {
+        trackEvent("assessment_registration_start", { content_name: "Property Law Course Registration" });
         sessionStorage.removeItem("PropertyLawAssessmentQuestionIds");
         sessionStorage.removeItem("PropertyLawAssessmentAnswers");
         sessionStorage.setItem(
