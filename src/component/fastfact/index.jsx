@@ -65,7 +65,7 @@ const FastFact = ({ factdata, config = programConfig }) => {
                 let displayValue = data?.value;
                 if (data?.icon === "calendar-clock" || data?.icon === "calendar") {
                   displayValue = isRegOpen
-                    ? (activeConfig?.date ? `${activeConfig.date} • ${activeConfig.time}` : data?.value)
+                    ? (activeConfig?.date ? [activeConfig.date, activeConfig.time].filter(Boolean).join(" • ") : data?.value)
                     : DATE_TIME_ANNOUNCEMENT_TEXT;
                 }
 
