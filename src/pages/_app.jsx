@@ -9,8 +9,11 @@ import { SnackbarProvider } from "notistack";
 import { QueryClient, QueryClientProvider } from "react-query";
 import Script from "next/script";
 import Preloader from "@/common/Preloader";
+import { useRouter } from "next/router";
 
 export default function App({ Component, pageProps }) {
+  const router = useRouter();
+  const isAssessmentPage = ["/assessment", "/assessment-thank-you"].includes(router.pathname);
   const queryClient = new QueryClient();
   useUTMSource();
 
@@ -36,9 +39,9 @@ export default function App({ Component, pageProps }) {
       <QueryClientProvider client={queryClient}>
         <SnackbarProvider>
           <Preloader/>
-          <Header />
+          {!isAssessmentPage && <Header />}
           <Component {...pageProps} />
-          <Footer />
+          {!isAssessmentPage && <Footer />}
         </SnackbarProvider>
       </QueryClientProvider>
     </>

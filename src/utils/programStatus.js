@@ -1,14 +1,13 @@
-export const PRICE_ANNOUNCEMENT_TEXT = "Price will be announced shortly.";
 export const DATE_TIME_ANNOUNCEMENT_TEXT = "Date and time will be announced shortly.";
 
 export const isRegistrationOpen = (programConfig) => {
   if (programConfig?.sessionStatus !== "announced") return false;
-  if (!programConfig?.classStartAt) return false;
+  if (!programConfig?.courseStartAt) return false;
 
-  const classStartDate = new Date(programConfig.classStartAt);
-  if (Number.isNaN(classStartDate.getTime())) return false;
+  const courseStartDate = new Date(programConfig.courseStartAt);
+  if (Number.isNaN(courseStartDate.getTime())) return false;
 
-  return new Date() < classStartDate;
+  return new Date() < courseStartDate;
 };
 
 export const isWaitlistMode = (programConfig) => {

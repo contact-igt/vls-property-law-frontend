@@ -8,7 +8,7 @@ const WhoJoin = ({ whojoindata, scrollToContactForm }) => {
   const section = Array.isArray(whojoindata)
     ? {
         eyebrow: 'Who should attend?',
-        heading: 'This session is ideal for',
+        heading: 'This course is ideal for',
         items: whojoindata.map((t, i) => ({ id: i + 1, title: t })),
       }
     : whojoindata;

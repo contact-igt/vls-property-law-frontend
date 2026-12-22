@@ -134,7 +134,7 @@ const Testimonial = ({ scrollToContactForm, config = programConfig }) => {
                <div className="w-100 d-flex justify-content-center mt-5">
           <Button
             scrollToContactForm={scrollToContactForm}
-            name={getSectionCtaText(activeConfig, `Enroll Now ₹${activeConfig?.fee || 499}`)}
+            name={getSectionCtaText(activeConfig, "Continue Registration")}
             icon={"calendar-check"}
             icon_color={"#fff"}
             bg_color="rgb(178, 10, 10)"

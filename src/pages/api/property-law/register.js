@@ -4,8 +4,15 @@ export default async function handler(req, res) {
     return res.status(405).end("Method Not Allowed");
   }
 
+  const apiServer = process.env.NEXT_PUBLIC_API_SERVER;
+  const configuredApiBase =
+    apiServer === "production"
+      ? process.env.NEXT_PUBLIC_PRODUCTION_API_URL
+      : apiServer === "stage"
+        ? process.env.NEXT_PUBLIC_STAGE_API_URL
+        : process.env.NEXT_PUBLIC_LOCALHOST_API_URL;
   const backendBase =
-    process.env.BACKEND_BASE_URL || process.env.NEXT_PUBLIC_LOCALHOST_API_URL || process.env.NEXT_PUBLIC_API_BASE_URL;
+    process.env.BACKEND_BASE_URL || configuredApiBase || process.env.NEXT_PUBLIC_API_BASE_URL;
 
   if (!backendBase) {
     console.error("Property Law proxy: backend base URL not configured");
