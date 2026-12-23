@@ -1,6 +1,6 @@
 export default async function handler(req, res) {
-  if (req.method !== "PATCH") {
-    res.setHeader("Allow", ["PATCH"]);
+  if (req.method !== "POST") {
+    res.setHeader("Allow", ["POST"]);
     return res.status(405).end("Method Not Allowed");
   }
 
@@ -16,7 +16,7 @@ export default async function handler(req, res) {
   const clientKey = process.env.PROPERTY_LAW_CLIENT_KEY || process.env.NEXT_PUBLIC_CLIENT_KEY || "vls_law";
   try {
     const backendRes = await fetch(`${backendBase.replace(/\/$/, "")}/property-law/${encodeURIComponent(req.query.id)}/assessment`, {
-      method: "PATCH",
+      method: "POST",
       headers: { "Content-Type": "application/json", "X-Client-Key": clientKey },
       body: JSON.stringify(req.body || {}),
     });
