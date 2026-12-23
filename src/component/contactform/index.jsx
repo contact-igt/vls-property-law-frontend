@@ -67,31 +67,44 @@ const ContactForm = ({
       }),
     }),
 
-    onSubmit: (values) => {
+    onSubmit: async (values) => {
       try {
         trackEvent("assessment_registration_start", { content_name: "Property Law Course Registration" });
         sessionStorage.removeItem("PropertyLawAssessmentQuestionIds");
         sessionStorage.removeItem("PropertyLawAssessmentAnswers");
+        const registration = {
+          ...values,
+          mobile: `+91${values.mobile}`,
+          program_type: "Course",
+          page_name: activeConfig?.pageName || "property-law",
+          programm_date: activeConfig?.date || "TBA",
+          registration_mode: isRegOpen ? "course" : "waitlist",
+          payment_status: isRegOpen ? "attempted" : "waitlist",
+          ip_address: ipAddress || "",
+          client_key: "vls_law",
+          utm_source: getUTM("utm_source"),
+          utm_medium: getUTM("utm_medium"),
+          utm_campaign: getUTM("utm_campaign"),
+          utm_term: getUTM("utm_term"),
+          utm_content: getUTM("utm_content"),
+        };
+        const response = await fetch("/api/property-law/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(registration),
+        });
+        const result = await response.json();
+        if (!response.ok || !result?.data?.id) throw new Error(result?.message || "Unable to save your registration.");
         sessionStorage.setItem(
           "PropertyLawAssessmentRegistration",
           JSON.stringify({
-            ...values,
-            mobile: `+91${values.mobile}`,
-            program_type: "Course",
-            page_name: activeConfig?.pageName || "property-law",
-            programm_date: activeConfig?.date || "TBA",
-            registration_mode: isRegOpen ? "course" : "waitlist",
-            ip_address: ipAddress || "",
-            client_key: "vls_law",
-            utm_source: getUTM("utm_source"),
-            utm_medium: getUTM("utm_medium"),
-            utm_campaign: getUTM("utm_campaign"),
-            utm_term: getUTM("utm_term"),
-            utm_content: getUTM("utm_content"),
+            ...registration,
+            registration_id: result.data.id,
           }),
         );
         router.push("/assessment");
       } catch (error) {
+        formik.setStatus(error.message || "Unable to save your registration. Please try again.");
         console.error("Unable to save registration details for assessment", error);
       }
     },
@@ -238,11 +251,13 @@ const ContactForm = ({
             <div className={`mt-4 d-md-flex justify-content-center`}>
               <Button
                 name="Continue to Assessment"
+                isLoading={formik.isSubmitting}
                 type={"submit"}
                 icon="arrow-right"
                 iconPosition={"right"}
               />
             </div>
+            {formik.status && <p role="alert">{formik.status}</p>}
 
             <div className={`mt-3 d-flex justify-content-center`}>
               <p className={styles.bottomNote}>Secure Access</p>
