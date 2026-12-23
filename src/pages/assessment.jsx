@@ -82,7 +82,7 @@ export default function AssessmentPage() {
       document.getElementById(unanswered[0].id)?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    if (!registration || questions.length !== PROPERTY_LAW_ASSESSMENT_QUESTION_COUNT) {
+    if (!registration?.registration_id || questions.length !== PROPERTY_LAW_ASSESSMENT_QUESTION_COUNT) {
       setError("Your assessment could not be loaded. Please return to the registration form.");
       return;
     }
@@ -99,19 +99,16 @@ export default function AssessmentPage() {
       (sum, question) => sum + (answers[question.id] === question.answer ? 1 : 0),
       0,
     );
-    const isWaitlist = registration.registration_mode === "waitlist";
-    const registrationPayload = { ...registration };
-    delete registrationPayload.registration_mode;
     const payload = {
-      ...registrationPayload,
+      mobile: registration.mobile,
       assessment_answers: assessmentAnswers,
       assessment_score: assessmentScore,
       assessment_total: questions.length,
     };
 
     try {
-      const response = await fetch("/api/property-law/register", {
-        method: "POST",
+      const response = await fetch(`/api/property-law/${registration.registration_id}/assessment`, {
+        method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
@@ -126,7 +123,7 @@ export default function AssessmentPage() {
         email: registration.email,
         score: assessmentScore,
         totalQuestions: questions.length,
-        registration_mode: isWaitlist ? "waitlist" : "course",
+        registration_mode: registration.registration_mode,
         programm_date: registration.programm_date,
       }));
       sessionStorage.removeItem("PropertyLawAssessmentRegistration");
