@@ -87,6 +87,7 @@ export default function AssessmentPage() {
       return;
     }
 
+    const isWaitlist = registration.registration_mode === "waitlist";
     setSubmitting(true);
     setError("");
     const assessmentAnswers = questions.map((question) => ({
@@ -108,7 +109,7 @@ export default function AssessmentPage() {
 
     try {
       const response = await fetch(`/api/property-law/${registration.registration_id}/assessment`, {
-        method: "PATCH",
+        method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });

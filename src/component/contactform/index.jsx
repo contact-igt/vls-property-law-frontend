@@ -43,7 +43,7 @@ const ContactForm = ({
     },
 
     validationSchema: Yup.object({
-      name: Yup.string().matches(/^[a-zA-Z ]*$/, "Invalid name"),
+      name: Yup.string().required("Name required").matches(/^[a-zA-Z ]*$/, "Invalid name"),
       email: Yup.string()
         .required("Email required")
         .email("Enter valid email")
