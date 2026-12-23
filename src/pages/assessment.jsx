@@ -108,10 +108,10 @@ export default function AssessmentPage() {
     };
 
     try {
-      const response = await fetch(`/api/property-law/${registration.registration_id}/assessment`, {
+      const response = await fetch("/api/property-law/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, registration_id: registration.registration_id }),
       });
       if (!response.ok) throw new Error("We couldn't submit your assessment. Please try again.");
       // Record the conversion only after the registration endpoint confirms success.
