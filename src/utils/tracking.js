@@ -1,6 +1,8 @@
 const META_PIXEL_ID = "1320569916265124";
 const META_SCRIPT_ID = "property-law-meta-pixel";
 const GTM_SCRIPT_ID = "property-law-google-tag-manager";
+const CLARITY_PROJECT_ID = "wzlgdnsk8k";
+const CLARITY_SCRIPT_ID = "property-law-microsoft-clarity";
 
 const getWindow = () => (typeof window === "undefined" ? null : window);
 
@@ -30,6 +32,22 @@ export const initializeTracking = () => {
     script.id = GTM_SCRIPT_ID;
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
+    document.head.appendChild(script);
+  }
+
+  if (!browser.clarity) {
+    const clarity = function (...args) {
+      clarity.q.push(args);
+    };
+    clarity.q = [];
+    browser.clarity = clarity;
+  }
+
+  if (!document.getElementById(CLARITY_SCRIPT_ID)) {
+    const script = document.createElement("script");
+    script.id = CLARITY_SCRIPT_ID;
+    script.async = true;
+    script.src = `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}`;
     document.head.appendChild(script);
   }
 
